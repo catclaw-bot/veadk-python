@@ -73,6 +73,9 @@ dependencies = [
 veadk = "veadk.cli.cli:veadk"
 
 [project.optional-dependencies]
+evolve = [
+    "watchfiles>=1.0,<2; python_version == '3.12' and (sys_platform == 'darwin' or sys_platform == 'linux')",
+]
 github-cicd = [
     "PyNaCl>=1.5.0", # Encrypt GitHub Actions secrets for Runtime delivery
 ]
@@ -179,12 +182,16 @@ include-package-data = true
 
 [tool.setuptools.package-data]
 "veadk" = ["**/*"]
+"veadk.evolve" = ["contracts/*.json"]
 "frontend.server" = [
     "templates/**/*.tmpl",
     "templates/**/.*.tmpl",
     "skills/consts.json",
     "mpa/contracts/mpa-p0/*.json",
 ]
+
+[tool.setuptools.exclude-package-data]
+"veadk" = ["evolve/**/__pycache__/*", "evolve/**/*.pyc"]
 
 # Derive the package version from the latest git tag (e.g. tag "0.5.36"
 # publishes version 0.5.36). No version string is hardcoded anywhere; release

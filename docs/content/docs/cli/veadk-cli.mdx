@@ -18,6 +18,7 @@ veadk --help
 | `veadk kb` | 知识库相关操作（如向后端添加文档）。 |
 | `veadk deploy` | 将项目部署到火山引擎 FaaS。 |
 | `veadk eval` | 用评测集与指标评估智能体（ADK / DeepEval）。 |
+| `veadk evolve` | 将本地智能体接入 AgentKit Skill 优化。 |
 | `veadk prompt` | 用 PromptPilot 优化智能体系统提示词。 |
 | `veadk uploadevalset` | 将评测集上传到 CozeLoop 平台。 |
 | `veadk pipeline` | 配置火山引擎 CI/CD 流水线，实现自动构建与部署。 |
@@ -26,6 +27,42 @@ veadk --help
 <Callout type="info">
   此外还有 `veadk update`（更新本地项目模板）、`veadk clean`（清理生成的临时文件）、`veadk frontend`（A2UI 前端）、`veadk rl`（强化学习相关）等命令，可通过 `veadk <command> --help` 查看其参数。
 </Callout>
+
+## veadk evolve
+
+Evolve 为 AgentKit Eval 在本地运行使用冻结 Skill 版本的智能体。平台负责任务创建、评分、报告和导出。本地 Runner 不修改原项目，也不会自动应用优化后的 Skill。
+
+使用 macOS 或 Linux 上的 Python 3.12。在 AgentKit 登记本地评测对象，选择 `VEADK` 框架及授权的 TOS 桶，获取工作空间和 Agent ID。在运行原智能体的同一环境中，提供模型配置和对应云的租户凭据。
+
+```bash
+python -m pip install 'veadk-python[evolve]'
+veadk evolve init \
+  --workspace-id '<workspace-id>' --agent-id '<agent-id>' \
+  --project-root /path/to/agent-project \
+  --factory demo_agent.agent:create_agent \
+  --skill /path/to/agent-project/skills/support-triage \
+  --output /path/to/agent-integration
+veadk evolve run --integration /path/to/agent-integration/integration.json
+```
+
+启动 Runner 前检查生成的 `rsi_factory.py`。`VEADK` 工厂每次调用都返回新的 Agent；包装函数将冻结 Skill 注入其根节点工具列表。`CUSTOM` 工厂返回实现 `veadk.evolve.AgentAdapter` 的适配器。输出目录必须在原项目之外且尚不存在。
+
+| 命令 | 参数和行为 |
+| :-- | :-- |
+| `init` | 使用 `--workspace-id` 和 `--agent-id` 在线查询已登记的 Agent。非默认环境使用同一套 `--endpoint`、`--region`、`--service`，离线生成则用 `--config` 替代全部在线参数。重复指定 `--skill` 可复制多个包。`--input-field` 是旧任务的回退列（默认 `input`）；`--recovery-code-path` 覆盖 VeADK 的自动恢复代码发现范围。 |
+| `run` | 使用 `--integration` 启动 Runner，或使用 `--adapter module:factory` 和可选的 `--config`。不提供配置文件时，Adapter 入口读取 `EVOLVE_*` 变量。 |
+| `workspace-init` | 使用 `--workspace-id`、`--agent-id` 和可选的 `--path`（默认 `./agent-workspace`）创建本地工作区，不连接云端。 |
+| `convert` | 使用 `--output`、`--agent-name`、`--agent-version` 将本地 OTel JSON `SOURCE` 转为 ATIF。可用 `--input-format`、`--profile`、`--trace-id`、`--root-span-id` 选择输入与轨迹，不连接云端。 |
+
+接入 BytePlus 时，按平台接入指南提供配套的 `--endpoint`、`--region` 和 `--service`。Evolve 根据已知的 Gateway 域名选择凭据；自定义域名需显式设置 `AGENTKIT_CLOUD_PROVIDER=byteplus` 或 `CLOUD_PROVIDER=byteplus`。同时设置两个变量时必须一致，且不能与已知 Gateway 域名冲突。登记的 TOS 地域独立于 Gateway 签名地域：`ap-southeast-1` 使用 `tos-ap-southeast-1.bytepluses.com`，其他地域保留 `tos-<region>.volces.com`。
+
+火山引擎使用 `VOLCENGINE_ACCESS_KEY`、`VOLCENGINE_SECRET_KEY` 和可选的 `VOLCENGINE_SESSION_TOKEN`；BytePlus 使用 `BYTEPLUS_ACCESS_KEY`、`BYTEPLUS_SECRET_KEY` 和可选的 `BYTEPLUS_SESSION_TOKEN`。也可用对应的 `VOLCENGINE_CREDENTIALS_FILE` 或 `BYTEPLUS_CREDENTIALS_FILE` 指定可轮换的本地 JSON 文件，文件包含 `accessKey`、`secretKey`、可选的 `sessionToken` 和带时区的 `expiresAt`（可选）。显式文件失效不回退到环境变量，凭据也不会跨云回退。模型凭据独立配置。仅在评估器确实需要且已获准上传时，为当前 Runner 进程设置 `OBSERVABILITY_OPENTELEMETRY_TRACE_CONTENT=true`；启动脚本不会自动开启。
+
+在 AgentKit 等待 Agent 和目标 Skill 就绪，选择已发布的训练集、验证集及评估器，再启动优化。训练集和验证集可以分别设置 `TargetInputField`。从平台停止活跃任务，并让 Runner 保持在线直至清理完成。检查报告后，可按需导出并显式应用选定 Skill 版本。
+
+从 `agentkit-evolve` 切换时，先在旧环境结束活跃 Run 并确认清理。保留 `integration.json`、`runner-config.json`、工作区和 `.rsi`，显式切换启动命令。新包不提供旧的 Python 导入路径、可执行命令或 `--bundle` 参数。在不同代码及依赖环境中冻结的旧 Run 不保证能在 VeADK 中续跑。
+
+Runner 使用 Evolve `0.1.20` 基线，保留 RSI API 版本 `2026-10-30` 和报文 schema。离线测试覆盖地域路由、请求签名和凭据选择。实际使用前，在目标环境核对配套 RSI Server/Worker、租户权限并验证一次真实上传。
 
 ## veadk init
 

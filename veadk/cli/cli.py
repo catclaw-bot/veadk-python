@@ -55,6 +55,7 @@ from veadk.cli.cli_clean import clean
 from veadk.cli.cli_create import create
 from veadk.cli.cli_deploy import deploy
 from veadk.cli.cli_eval import eval
+from veadk.cli.cli_evolve import evolve
 from veadk.cli.cli_frontend import frontend, studio
 from veadk.cli.cli_github_cicd_pipeline import github_cicd_pipeline
 from veadk.cli.cli_harness import harness
@@ -93,6 +94,7 @@ veadk.add_command(studio)
 veadk.add_command(pipeline)
 veadk.add_command(github_cicd_pipeline)
 veadk.add_command(eval)
+veadk.add_command(evolve)
 veadk.add_command(kb)
 veadk.add_command(uploadevalset)
 veadk.add_command(update)

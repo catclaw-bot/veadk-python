@@ -21,6 +21,13 @@ id = "token-transformer-id-pattern"
 description = "Tokenizer/Transformer/Token ID patterns"
 regex = '''(tokenizer|transformer|token_id|tokenid|attention_head).{0,20}'''
 
+[[rules.allowlists]]
+description = "ATIF prompt and completion token ID property names, not credential values"
+condition = "AND"
+paths = ['''^veadk/evolve/contracts/atif\.schema\.json$''']
+regexTarget = "line"
+regexes = ['''^\s*"(prompt|completion)_token_ids":\s*\{\s*$''']
+
 [[rules]]
 id = "aws-style-key-pattern"
 description = "AWS-style key pattern"

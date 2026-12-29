@@ -1,0 +1,22 @@
+{
+  "sourceCommit": "7eefb3dc8fe693025a11c69d31fe3e845f9d8613",
+  "sdkVersion": "0.1.8",
+  "ExecutionError": {
+    "additionalProperties": false,
+    "properties": {
+      "Code": {
+        "description": "稳定的错误或诊断代码。",
+        "type": "string"
+      },
+      "Message": {
+        "description": "面向调用方的说明，不包含凭据或原始供应商响应。",
+        "type": "string"
+      }
+    },
+    "required": [
+      "Code",
+      "Message"
+    ],
+    "type": "object"
+  }
+}

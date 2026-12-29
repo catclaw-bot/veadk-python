@@ -74,6 +74,22 @@ jobs:
         # binds two real loopback ports, which must never run under `-n 16`.
         pytest -n 16 -m "not codex_smoke"
 
+  evolve-offline:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - name: Verify Evolve contracts and local Runner without cloud credentials
+        run: |
+          uv run --locked --extra dev --extra evolve python -c 'import watchfiles; from veadk.evolve import EvolveRunner'
+          uv run --locked --extra dev --extra evolve pytest -n 2 tests/evolve tests/cli/test_cli_evolve.py
+
   # Real Codex binary + real OS sandbox + real shim socket, against a stubbed
   # model backend (no credentials, no network egress). Kept out of the matrix
   # job above because it is serial and process-spawning.

@@ -1,0 +1,25 @@
+{
+  "schema_version": "ATIF-v1.7",
+  "session_id": "0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a",
+  "agent": {
+    "name": "my-agent",
+    "version": "1.0.0"
+  },
+  "steps": [
+    {
+      "step_id": 1,
+      "source": "user",
+      "message": "你好"
+    },
+    {
+      "step_id": 2,
+      "source": "agent",
+      "message": "您好！",
+      "model_name": "demo-model",
+      "metrics": {
+        "prompt_tokens": 7,
+        "completion_tokens": 3
+      }
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "Datasets": {
+    "Training": {
+      "DatasetId": "replace-with-training-dataset-id",
+      "VersionId": "replace-with-training-release-version-id",
+      "TargetInputField": "question"
+    },
+    "Validation": {
+      "DatasetId": "replace-with-validation-dataset-id",
+      "VersionId": "replace-with-validation-release-version-id",
+      "TargetInputField": "question"
+    }
+  },
+  "Evaluators": [
+    {
+      "EvaluatorId": "replace-with-primary-evaluator-id",
+      "VersionId": "replace-with-primary-evaluator-version-id",
+      "FieldMappings": [
+        {
+          "SourceField": "question",
+          "TargetFieldName": "question"
+        },
+        {
+          "SourceField": "rsi_output",
+          "TargetFieldName": "answer"
+        },
+        {
+          "SourceField": "reference_answer",
+          "TargetFieldName": "reference_answer"
+        }
+      ],
+      "EvaluatorRole": "Primary",
+      "ScoreDirection": "HigherIsBetter"
+    },
+    {
+      "EvaluatorId": "replace-with-auxiliary-evaluator-id",
+      "VersionId": "replace-with-auxiliary-evaluator-version-id",
+      "FieldMappings": [
+        {
+          "SourceField": "question",
+          "TargetFieldName": "question"
+        },
+        {
+          "SourceField": "rsi_output",
+          "TargetFieldName": "answer"
+        },
+        {
+          "SourceField": "reference_answer",
+          "TargetFieldName": "reference_answer"
+        }
+      ],
+      "Constraint": {
+        "Operator": "GreaterOrEqual",
+        "Threshold": 0
+      },
+      "EvaluatorRole": "Reference"
+    }
+  ],
+  "Optimization": {
+    "MaxEpochs": 1,
+    "MaxStepsPerEpoch": 1,
+    "BatchSize": 2,
+    "RolloutTimeoutSeconds": 120,
+    "ExperimentTimeoutSeconds": 300,
+    "CustomPrompt": "改善目标 Skill 的回答质量，并保留必要业务约束。"
+  },
+  "AdapterConfig": {
+    "inputField": "question",
+    "instructionFile": "prompts/system.md"
+  },
+  "Gate": {
+    "MinImprovement": 0
+  },
+  "EvolveTarget": {
+    "AgentId": "replace-with-agent-id",
+    "AssetId": "replace-with-platform-evolve-asset-id",
+    "AssetType": "Skill"
+  }
+}

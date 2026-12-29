@@ -1,0 +1,47 @@
+{
+  "cases": [
+    {
+      "name": "skill-with-empty-directory",
+      "records": [
+        [
+          "",
+          "DIRECTORY",
+          ""
+        ],
+        [
+          "SKILL.md",
+          "FILE",
+          "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824"
+        ],
+        [
+          "empty",
+          "DIRECTORY",
+          ""
+        ]
+      ],
+      "sha256": "1ca3527569db22cfc328ea21e26846e1da32073d6ddc29159b944c94fb0cba32"
+    },
+    {
+      "name": "unicode-and-html-characters",
+      "records": [
+        [
+          "",
+          "DIRECTORY",
+          ""
+        ],
+        [
+          "SKILL.md",
+          "FILE",
+          "670d9743542cae3ea7ebe36af56bd53648b0a1126162e78d81a32934a711302e"
+        ],
+        [
+          "文件\u003c\u0026\u003e\u2028",
+          "FILE",
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ]
+      ],
+      "sha256": "49b0d99cd0b44419f17fe7e2f1debd77d5e64f63c970bb28826eafd83c06d9bc"
+    }
+  ],
+  "format": "asset-version-sha256-json-records-v1"
+}

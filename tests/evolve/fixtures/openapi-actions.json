@@ -1,0 +1,254 @@
+{
+  "actions": [
+    {
+      "action": "ClaimEvalTargetAgentTask",
+      "method": "ClaimEvalTargetAgentTask",
+      "request": "local_agent_runner.ClaimEvalTargetAgentTaskRequest",
+      "response": "local_agent_runner.ClaimEvalTargetAgentTaskResponse",
+      "version": "2026-10-30"
+    },
+    {
+      "action": "CloseRunnerSession",
+      "method": "CloseRunnerSession",
+      "request": "local_agent_runner.CloseRunnerSessionRequest",
+      "response": "local_agent_runner.CloseRunnerSessionResponse",
+      "version": "2026-10-30"
+    },
+    {
+      "action": "CompareEvolveAsset",
+      "method": "CompareEvolveAsset",
+      "request": "evolve_query.CompareEvolveAssetRequest",
+      "response": "evolve_query.CompareEvolveAssetResponse",
+      "version": "2026-10-30"
+    },
+    {
+      "action": "CreateEvolveTask",
+      "method": "CreateEvolveTask",
+      "request": "evolve_task.CreateEvolveTaskRequest",
+      "response": "evolve_task.CreateEvolveTaskResponse",
+      "version": "2026-10-30"
+    },
+    {
+      "action": "CreateLocalEvalAgent",
+      "method": "CreateLocalEvalAgent",
+      "request": "local_eval_agent.CreateLocalEvalAgentRequest",
+      "response": "local_eval_agent.CreateLocalEvalAgentResponse",
+      "version": "2026-10-30"
+    },
+    {
+      "action": "DeleteEvolveTask",
+      "method": "DeleteEvolveTask",
+      "request": "evolve_task.DeleteEvolveTaskRequest",
+      "response": "evolve_task.DeleteEvolveTaskResponse",
+      "version": "2026-10-30"
+    },
+    {
+      "action": "DiffEvolveAsset",
+      "method": "DiffEvolveAsset",
+      "request": "evolve_asset.DiffEvolveAssetRequest",
+      "response": "evolve_asset.DiffEvolveAssetResponse",
+      "version": "2026-10-30"
+    },
+    {
+      "action": "ExecuteEvolveTask",
+      "method": "ExecuteEvolveTask",
+      "request": "evolve_task.ExecuteEvolveTaskRequest",
+      "response": "evolve_task.ExecuteEvolveTaskResponse",
+      "version": "2026-10-30"
+    },
+    {
+      "action": "ExportEvolveAsset",
+      "method": "ExportEvolveAsset",
+      "request": "evolve_asset.ExportEvolveAssetRequest",
+      "response": "evolve_asset.ExportEvolveAssetResponse",
+      "version": "2026-10-30"
+    },
+    {
+      "action": "GetAgentEvolveAssets",
+      "method": "GetAgentEvolveAssets",
+      "request": "evolve_asset.GetAgentEvolveAssetsRequest",
+      "response": "evolve_asset.GetAgentEvolveAssetsResponse",
+      "version": "2026-10-30"
+    },
+    {
+      "action": "GetEvalTargetAgentTask",
+      "method": "GetEvalTargetAgentTask",
+      "request": "local_agent_runner.GetEvalTargetAgentTaskRequest",
+      "response": "local_agent_runner.GetEvalTargetAgentTaskResponse",
+      "version": "2026-10-30"
+    },
+    {
+      "action": "GetEvolveAssetVersion",
+      "method": "GetEvolveAssetVersion",
+      "request": "evolve_asset.GetEvolveAssetVersionRequest",
+      "response": "evolve_asset.GetEvolveAssetVersionResponse",
+      "version": "2026-10-30"
+    },
+    {
+      "action": "GetEvolveEpoch",
+      "method": "GetEvolveEpoch",
+      "request": "evolve_query.GetEvolveEpochRequest",
+      "response": "evolve_query.GetEvolveEpochResponse",
+      "version": "2026-10-30"
+    },
+    {
+      "action": "GetEvolveRun",
+      "method": "GetEvolveRun",
+      "request": "evolve_task.GetEvolveRunRequest",
+      "response": "evolve_task.GetEvolveRunResponse",
+      "version": "2026-10-30"
+    },
+    {
+      "action": "GetEvolveRunProgress",
+      "method": "GetEvolveRunProgress",
+      "request": "evolve_progress.GetEvolveRunProgressRequest",
+      "response": "evolve_progress.GetEvolveRunProgressResponse",
+      "version": "2026-10-30"
+    },
+    {
+      "action": "GetEvolveStep",
+      "method": "GetEvolveStep",
+      "request": "evolve_query.GetEvolveStepRequest",
+      "response": "evolve_query.GetEvolveStepResponse",
+      "version": "2026-10-30"
+    },
+    {
+      "action": "GetEvolveTask",
+      "method": "GetEvolveTask",
+      "request": "evolve_task.GetEvolveTaskRequest",
+      "response": "evolve_task.GetEvolveTaskResponse",
+      "version": "2026-10-30"
+    },
+    {
+      "action": "GetLocalEvalAgent",
+      "method": "GetLocalEvalAgent",
+      "request": "local_eval_agent.GetLocalEvalAgentRequest",
+      "response": "local_eval_agent.GetLocalEvalAgentResponse",
+      "version": "2026-10-30"
+    },
+    {
+      "action": "GetLocalEvalAgentIntegrationGuide",
+      "method": "GetLocalEvalAgentIntegrationGuide",
+      "request": "local_eval_agent.GetLocalEvalAgentIntegrationGuideRequest",
+      "response": "local_eval_agent.GetLocalEvalAgentIntegrationGuideResponse",
+      "version": "2026-10-30"
+    },
+    {
+      "action": "GetRunTaskSnapshot",
+      "method": "GetRunTaskSnapshot",
+      "request": "local_agent_runner.GetRunTaskSnapshotRequest",
+      "response": "local_agent_runner.GetRunTaskSnapshotResponse",
+      "version": "2026-10-30"
+    },
+    {
+      "action": "HeartbeatEvalTargetAgent",
+      "method": "HeartbeatEvalTargetAgent",
+      "request": "local_agent_runner.HeartbeatEvalTargetAgentRequest",
+      "response": "local_agent_runner.HeartbeatEvalTargetAgentResponse",
+      "version": "2026-10-30"
+    },
+    {
+      "action": "ListEvolveAssetVersions",
+      "method": "ListEvolveAssetVersions",
+      "request": "evolve_asset.ListEvolveAssetVersionsRequest",
+      "response": "evolve_asset.ListEvolveAssetVersionsResponse",
+      "version": "2026-10-30"
+    },
+    {
+      "action": "ListEvolveEpochs",
+      "method": "ListEvolveEpochs",
+      "request": "evolve_query.ListEvolveEpochsRequest",
+      "response": "evolve_query.ListEvolveEpochsResponse",
+      "version": "2026-10-30"
+    },
+    {
+      "action": "ListEvolveRuns",
+      "method": "ListEvolveRuns",
+      "request": "evolve_task.ListEvolveRunsRequest",
+      "response": "evolve_task.ListEvolveRunsResponse",
+      "version": "2026-10-30"
+    },
+    {
+      "action": "ListEvolveSteps",
+      "method": "ListEvolveSteps",
+      "request": "evolve_query.ListEvolveStepsRequest",
+      "response": "evolve_query.ListEvolveStepsResponse",
+      "version": "2026-10-30"
+    },
+    {
+      "action": "ListEvolveTasks",
+      "method": "ListEvolveTasks",
+      "request": "evolve_task.ListEvolveTasksRequest",
+      "response": "evolve_task.ListEvolveTasksResponse",
+      "version": "2026-10-30"
+    },
+    {
+      "action": "ListLocalEvalAgents",
+      "method": "ListLocalEvalAgents",
+      "request": "local_eval_agent.ListLocalEvalAgentsRequest",
+      "response": "local_eval_agent.ListLocalEvalAgentsResponse",
+      "version": "2026-10-30"
+    },
+    {
+      "action": "RegisterLocalAgentRunner",
+      "method": "RegisterLocalAgentRunner",
+      "request": "local_agent_runner.RegisterLocalAgentRunnerRequest",
+      "response": "local_agent_runner.RegisterLocalAgentRunnerResponse",
+      "version": "2026-10-30"
+    },
+    {
+      "action": "ReportEvalTargetAgentTask",
+      "method": "ReportEvalTargetAgentTask",
+      "request": "local_agent_runner.ReportEvalTargetAgentTaskRequest",
+      "response": "local_agent_runner.ReportEvalTargetAgentTaskResponse",
+      "version": "2026-10-30"
+    },
+    {
+      "action": "StopEvolveRun",
+      "method": "StopEvolveRun",
+      "request": "evolve_task.StopEvolveRunRequest",
+      "response": "evolve_task.StopEvolveRunResponse",
+      "version": "2026-10-30"
+    },
+    {
+      "action": "SyncEvalTargetAgentWorkspace",
+      "method": "SyncEvalTargetAgentWorkspace",
+      "request": "local_agent_runner.SyncEvalTargetAgentWorkspaceRequest",
+      "response": "local_agent_runner.SyncEvalTargetAgentWorkspaceResponse",
+      "version": "2026-10-30"
+    },
+    {
+      "action": "UpdateEvolveTask",
+      "method": "UpdateEvolveTask",
+      "request": "evolve_task.UpdateEvolveTaskRequest",
+      "response": "evolve_task.UpdateEvolveTaskResponse",
+      "version": "2026-10-30"
+    },
+    {
+      "action": "UpdateLocalEvalAgent",
+      "method": "UpdateLocalEvalAgent",
+      "request": "local_eval_agent.UpdateLocalEvalAgentRequest",
+      "response": "local_eval_agent.UpdateLocalEvalAgentResponse",
+      "version": "2026-10-30"
+    }
+  ],
+  "sources": {
+    "internal/interfaces/idl/agentgateway.thrift": "fa31f5a40966eafed8e29dfb7647bf815d93cbde9139b04c46ca23e318dd7b22",
+    "internal/interfaces/idl/base.thrift": "cbed0cdb967e3cb9d85c6772b3bdcb627f67bddbaf69fe893f998aa5746f29e3",
+    "internal/interfaces/idl/engine.thrift": "d84db233e8a84098a70728dcdb1720ea34d12fecea9b19727a089b9d6a43a512",
+    "internal/interfaces/idl/evolve_asset.thrift": "58865157fdbf76eb49183e8321656f53ac15d7f9df1e5c42190e2fb418ae2db9",
+    "internal/interfaces/idl/evolve_config.thrift": "ee18514d8694a1cf0ec038b035119cc96a7b292a41bd28fd655dc13175579c13",
+    "internal/interfaces/idl/evolve_metrics.thrift": "26662379ba3d2cdc624f2ca62aca94a65ea7b401d3291999a3100571e21113e1",
+    "internal/interfaces/idl/evolve_progress.thrift": "ce6a74aec5db0823f484c33784c6e2459d0aeac2fc79cd9a14d9a69e0900da41",
+    "internal/interfaces/idl/evolve_query.thrift": "1892651b44dfe09c57c40196a0b5c1f2113f717c5815401569694962cb2331cd",
+    "internal/interfaces/idl/evolve_result.thrift": "6013a95fde38f53dac19cb6122675227370cd7f9fe232de19e73048133f0de0e",
+    "internal/interfaces/idl/evolve_run.thrift": "576bcfd874043e72543d48e918e74d153639f7db2d6658cfff841aad0d0231a9",
+    "internal/interfaces/idl/evolve_task.thrift": "6f2ea31cab84d6758ba0b07115502eddf4810183e858c1a27acef3ce2ef43b4a",
+    "internal/interfaces/idl/gateway_views.thrift": "ad901cb0bebf4ae73b817f99689f5c398080adfa88e4043ddfdbf57695bddf88",
+    "internal/interfaces/idl/health.thrift": "175a61bf9b6d091725931e6f0071d151b145a7f70880a854b85e1b3ee658a330",
+    "internal/interfaces/idl/jsondoc.thrift": "5118f0d867ded63475f8e96b759ef0893f57765a4c149fccd22d21dde4d7ae8d",
+    "internal/interfaces/idl/local_agent_runner.thrift": "ca987ea262cfd7b8b812cbce9741d348019c0536882f484fbda0f9796549f684",
+    "internal/interfaces/idl/local_eval_agent.thrift": "d4633f11bd58ac263322d9d2f1dd7b6f27ab9d889d08b8abeedfe2eb1c71dcbb",
+    "internal/interfaces/idl/service.thrift": "ae3d29e8601aa9787ea50cc4d9c05d97f6678142b582161331a6e9675b51bbef"
+  }
+}

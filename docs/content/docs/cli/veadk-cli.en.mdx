@@ -18,6 +18,7 @@ veadk --help
 | `veadk kb` | Knowledge base operations (e.g. add documents to a backend). |
 | `veadk deploy` | Deploy a project to Volcengine FaaS. |
 | `veadk eval` | Evaluate an agent against an eval set and metrics (ADK / DeepEval). |
+| `veadk evolve` | Connect a local Agent to AgentKit Skill optimization. |
 | `veadk prompt` | Optimize an agent's system prompt with PromptPilot. |
 | `veadk uploadevalset` | Upload an eval set to the CozeLoop platform. |
 | `veadk pipeline` | Configure a Volcengine CI/CD pipeline for automated build and deploy. |
@@ -26,6 +27,42 @@ veadk --help
 <Callout type="info">
   There are also `veadk update` (refresh local project templates), `veadk clean` (clean generated temp files), `veadk frontend` (A2UI frontend), and `veadk rl` (reinforcement-learning helpers). Run `veadk <command> --help` to see their flags.
 </Callout>
+
+## veadk evolve
+
+Evolve runs a local Agent against frozen Skill versions for AgentKit Eval. The platform owns task creation, scoring, reports, and export. The local Runner does not modify the original project or automatically apply the optimized Skill.
+
+Use Python 3.12 on macOS or Linux. Register a local evaluation target in AgentKit, select the `VEADK` framework and an authorized TOS bucket, then copy the workspace and Agent IDs. In the same environment that runs the Agent, provide its model configuration and the tenant's cloud credentials.
+
+```bash
+python -m pip install 'veadk-python[evolve]'
+veadk evolve init \
+  --workspace-id '<workspace-id>' --agent-id '<agent-id>' \
+  --project-root /path/to/agent-project \
+  --factory demo_agent.agent:create_agent \
+  --skill /path/to/agent-project/skills/support-triage \
+  --output /path/to/agent-integration
+veadk evolve run --integration /path/to/agent-integration/integration.json
+```
+
+Review the generated `rsi_factory.py` before starting the Runner. A `VEADK` factory returns a fresh Agent on each call; the wrapper supplies frozen Skills to its root tool list. A `CUSTOM` factory returns an Adapter implementing `veadk.evolve.AgentAdapter`. The output directory must not exist and must be outside the original project.
+
+| Command | Options and behavior |
+| :-- | :-- |
+| `init` | Looks up an existing Agent online with `--workspace-id` and `--agent-id`. Use `--endpoint`, `--region`, and `--service` as a matching set for a non-default environment, or use `--config` instead of all online options for offline generation. Repeat `--skill` to copy multiple packages. `--input-field` is a fallback for legacy tasks (default `input`); `--recovery-code-path` overrides automatic recovery code discovery for VeADK. |
+| `run` | Starts the Runner using `--integration`, or `--adapter module:factory` with optional `--config`. Without a config file, the Adapter entry reads `EVOLVE_*` variables. |
+| `workspace-init` | Creates a local workspace with `--workspace-id`, `--agent-id`, and optional `--path` (default `./agent-workspace`). No cloud connection. |
+| `convert` | Converts a local OTel JSON `SOURCE` to ATIF with `--output`, `--agent-name` and `--agent-version`. Optional `--input-format`, `--profile`, `--trace-id`, and `--root-span-id` select the input and trace. No cloud connection. |
+
+For BytePlus, pass the matching `--endpoint`, `--region`, and `--service` from the platform's integration guide. Evolve selects the credential namespace from the known Gateway hostname; for a custom hostname, explicitly set `AGENTKIT_CLOUD_PROVIDER=byteplus` or `CLOUD_PROVIDER=byteplus`. If both selectors are set, they must agree and must not conflict with a known Gateway domain. The registered TOS region is independent of the Gateway signing region: `ap-southeast-1` uses `tos-ap-southeast-1.bytepluses.com`; other regions retain `tos-<region>.volces.com`.
+
+Use `VOLCENGINE_ACCESS_KEY`, `VOLCENGINE_SECRET_KEY`, and optional `VOLCENGINE_SESSION_TOKEN` for Volcengine, or `BYTEPLUS_ACCESS_KEY`, `BYTEPLUS_SECRET_KEY`, and optional `BYTEPLUS_SESSION_TOKEN` for BytePlus. Alternatively, set the matching `VOLCENGINE_CREDENTIALS_FILE` or `BYTEPLUS_CREDENTIALS_FILE` to a local rotating JSON file with `accessKey`, `secretKey`, optional `sessionToken`, and optional timezone-aware `expiresAt`. An invalid explicit file does not fall back to the environment; credentials never fall back across clouds. Model credentials are separate. Set `OBSERVABILITY_OPENTELEMETRY_TRACE_CONTENT=true` only for this Runner process if required by the evaluator and approved for upload; the launcher does not enable it.
+
+In AgentKit, wait for the Agent and target Skill to be ready, select published training and validation datasets and evaluators, and start the optimization. Each split can set its own `TargetInputField`. Stop active tasks from the platform and keep the Runner online until cleanup. Review the report and explicitly apply an exported Skill version if desired.
+
+When switching from `agentkit-evolve`, finish active runs in the old environment and confirm cleanup first. Keep `integration.json`, `runner-config.json`, the workspace, and `.rsi`; switch the launch command explicitly. The new package does not provide the old Python namespace, executable, or `--bundle` option. Do not assume a Run frozen in another code and dependency environment can resume in VeADK.
+
+The Runner uses the Evolve `0.1.20` baseline and keeps RSI API version `2026-10-30` and its wire schema unchanged. Offline tests cover regional routing, request signing, and credential selection. Verify the matching RSI Server/Worker, tenant permissions, and a real upload in the target environment before relying on a deployment.
 
 ## veadk init
 

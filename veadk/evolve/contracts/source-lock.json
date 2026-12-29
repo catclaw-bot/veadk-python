@@ -1,0 +1,537 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-15",
+  "kind": "formal-wire-schema-projection",
+  "sdkVersion": "0.1.20",
+  "veadkImport": {
+    "sourceRepository": "agentkit-evolve-sdk",
+    "sourceCommit": "a56d9698f1446b8abbb29a640c4ca9b97134d8e6",
+    "upstreamArtifacts": "Paths and digests below describe the upstream snapshot, not adapted VeADK code."
+  },
+  "sourceRepository": {
+    "name": "agentkit-eval-rsi",
+    "head": "97ef2740c5e71bc0536d2c5c552641295a19c338",
+    "branch": "fix/run-success-cleanup-decoupling-20261215",
+    "content": "working-tree-content; per-file digests are authoritative",
+    "workingTreeStatus": []
+  },
+  "documents": [
+    {
+      "repositoryRelativePath": "docs/rsi-local-agent-architecture.md",
+      "version": "v0.24",
+      "sha256": "fb31129d1c60e4dacfbf36b63357325e957bb8269a232f90f6b2cd88f127f583",
+      "source": "working-tree-content"
+    },
+    {
+      "repositoryRelativePath": "docs/rsi-module-contracts.md",
+      "version": "v0.23",
+      "sha256": "587b24fcbc5906d2b81f715321be8494a54182e466d74cbdc75e0810332707c0",
+      "source": "working-tree-content"
+    },
+    {
+      "repositoryRelativePath": "docs/design/rsi-control-plane-module-design.md",
+      "version": "v0.7",
+      "sha256": "011a1d9d187ea73c3de48c2d1c80f644e15ce47b4bded8d26024c91164d3beba",
+      "source": "working-tree-content"
+    },
+    {
+      "repositoryRelativePath": "docs/design/rsi-control-plane-database-design.md",
+      "version": "v0.4",
+      "sha256": "6d9c0ac943e1aaeedf681909adb02003bfbbb40e7f916f8606fd1629c93a8dfb",
+      "source": "working-tree-content"
+    },
+    {
+      "repositoryRelativePath": "docs/rsi-core-states-and-constraints.md",
+      "version": "v0.16",
+      "sha256": "1f7607d581b3f42d8e5c86c30132e8f8c459964cc423f0db7e136a8ac6ac35f9",
+      "source": "working-tree-content"
+    }
+  ],
+  "gateway": {
+    "protocolVersion": 1,
+    "apiVersion": "2026-10-30",
+    "generatedFromFormalIDL": true,
+    "idlPath": "internal/interfaces/idl/service.thrift",
+    "idlSha256": "ae3d29e8601aa9787ea50cc4d9c05d97f6678142b582161331a6e9675b51bbef",
+    "idlStatus": "Single API Version 2026-10-30; Local Agent management reads use the new registered Action names. The current public schema and typed application mappings are generated from original business IDL and checked against actual protocol/service Go JSON tags, required fields and numeric bounds. SDK execution model and WIRE_VERSION=1 remain stable; deployed compatibility needs integration validation.",
+    "actions": [
+      "ClaimEvalTargetAgentTask",
+      "CloseRunnerSession",
+      "GetEvalTargetAgentTask",
+      "GetLocalEvalAgent",
+      "GetLocalEvalAgentIntegrationGuide",
+      "GetRunTaskSnapshot",
+      "HeartbeatEvalTargetAgent",
+      "RegisterLocalAgentRunner",
+      "ReportEvalTargetAgentTask",
+      "SyncEvalTargetAgentWorkspace"
+    ],
+    "wireEncodingVersion": 1,
+    "localStateFormatVersion": 2,
+    "formalInputs": [
+      {
+        "repositoryRelativePath": "docs/contracts/asset-version-vectors.json",
+        "sha256": "05f0c95da2cc3225fbdb6464a6fd377e8be0c040abd75fa6a2e8d841c97c7c0d",
+        "source": "working-tree-content"
+      },
+      {
+        "repositoryRelativePath": "docs/contracts/openapi-actions.json",
+        "sha256": "f1b9dba80b9e20358209f1169a57fe31783b93768e4b3864c0ad5a0230450059",
+        "source": "working-tree-content"
+      },
+      {
+        "repositoryRelativePath": "docs/contracts/openapi-field-mapping.json",
+        "sha256": "34327d50cf55c2b2379ae18ac9362642a694f5e926d8d05b4c08792d5b625049",
+        "source": "working-tree-content"
+      },
+      {
+        "repositoryRelativePath": "docs/contracts/openapi.schema.json",
+        "sha256": "b70a3261cda67f728de4c3cf18745d4a27e6a22f7b4f8edc7901516eafe7649c",
+        "source": "working-tree-content"
+      },
+      {
+        "repositoryRelativePath": "docs/guides/rsi-asset-metrics-sdk-handoff-20261209.md",
+        "sha256": "96e87e30298a0c4316cde939c4900ea527449f6741de7563d57e8c088bff3b7c",
+        "source": "working-tree-content"
+      },
+      {
+        "repositoryRelativePath": "docs/reviews/rsi-openapi-sdk-handoff-20261207.md",
+        "sha256": "06e39db44ce19abbc1a8767902605fd5c87ae73fd5e20e15d699e644062d344e",
+        "source": "working-tree-content"
+      },
+      {
+        "repositoryRelativePath": "internal/interfaces/idl/agentgateway.thrift",
+        "sha256": "fa31f5a40966eafed8e29dfb7647bf815d93cbde9139b04c46ca23e318dd7b22",
+        "source": "working-tree-content"
+      },
+      {
+        "repositoryRelativePath": "internal/interfaces/idl/base.thrift",
+        "sha256": "cbed0cdb967e3cb9d85c6772b3bdcb627f67bddbaf69fe893f998aa5746f29e3",
+        "source": "working-tree-content"
+      },
+      {
+        "repositoryRelativePath": "internal/interfaces/idl/engine.thrift",
+        "sha256": "d84db233e8a84098a70728dcdb1720ea34d12fecea9b19727a089b9d6a43a512",
+        "source": "working-tree-content"
+      },
+      {
+        "repositoryRelativePath": "internal/interfaces/idl/evolve_asset.thrift",
+        "sha256": "58865157fdbf76eb49183e8321656f53ac15d7f9df1e5c42190e2fb418ae2db9",
+        "source": "working-tree-content"
+      },
+      {
+        "repositoryRelativePath": "internal/interfaces/idl/evolve_config.thrift",
+        "sha256": "ee18514d8694a1cf0ec038b035119cc96a7b292a41bd28fd655dc13175579c13",
+        "source": "working-tree-content"
+      },
+      {
+        "repositoryRelativePath": "internal/interfaces/idl/evolve_metrics.thrift",
+        "sha256": "26662379ba3d2cdc624f2ca62aca94a65ea7b401d3291999a3100571e21113e1",
+        "source": "working-tree-content"
+      },
+      {
+        "repositoryRelativePath": "internal/interfaces/idl/evolve_progress.thrift",
+        "sha256": "ce6a74aec5db0823f484c33784c6e2459d0aeac2fc79cd9a14d9a69e0900da41",
+        "source": "working-tree-content"
+      },
+      {
+        "repositoryRelativePath": "internal/interfaces/idl/evolve_query.thrift",
+        "sha256": "1892651b44dfe09c57c40196a0b5c1f2113f717c5815401569694962cb2331cd",
+        "source": "working-tree-content"
+      },
+      {
+        "repositoryRelativePath": "internal/interfaces/idl/evolve_result.thrift",
+        "sha256": "6013a95fde38f53dac19cb6122675227370cd7f9fe232de19e73048133f0de0e",
+        "source": "working-tree-content"
+      },
+      {
+        "repositoryRelativePath": "internal/interfaces/idl/evolve_run.thrift",
+        "sha256": "576bcfd874043e72543d48e918e74d153639f7db2d6658cfff841aad0d0231a9",
+        "source": "working-tree-content"
+      },
+      {
+        "repositoryRelativePath": "internal/interfaces/idl/evolve_task.thrift",
+        "sha256": "6f2ea31cab84d6758ba0b07115502eddf4810183e858c1a27acef3ce2ef43b4a",
+        "source": "working-tree-content"
+      },
+      {
+        "repositoryRelativePath": "internal/interfaces/idl/gateway_views.thrift",
+        "sha256": "ad901cb0bebf4ae73b817f99689f5c398080adfa88e4043ddfdbf57695bddf88",
+        "source": "working-tree-content"
+      },
+      {
+        "repositoryRelativePath": "internal/interfaces/idl/health.thrift",
+        "sha256": "175a61bf9b6d091725931e6f0071d151b145a7f70880a854b85e1b3ee658a330",
+        "source": "working-tree-content"
+      },
+      {
+        "repositoryRelativePath": "internal/interfaces/idl/jsondoc.thrift",
+        "sha256": "5118f0d867ded63475f8e96b759ef0893f57765a4c149fccd22d21dde4d7ae8d",
+        "source": "working-tree-content"
+      },
+      {
+        "repositoryRelativePath": "internal/interfaces/idl/local_agent_runner.thrift",
+        "sha256": "ca987ea262cfd7b8b812cbce9741d348019c0536882f484fbda0f9796549f684",
+        "source": "working-tree-content"
+      },
+      {
+        "repositoryRelativePath": "internal/interfaces/idl/local_eval_agent.thrift",
+        "sha256": "d4633f11bd58ac263322d9d2f1dd7b6f27ab9d889d08b8abeedfe2eb1c71dcbb",
+        "source": "working-tree-content"
+      },
+      {
+        "repositoryRelativePath": "internal/interfaces/idl/service.thrift",
+        "sha256": "ae3d29e8601aa9787ea50cc4d9c05d97f6678142b582161331a6e9675b51bbef",
+        "source": "working-tree-content"
+      },
+      {
+        "repositoryRelativePath": "kitex_gen/base/base.go",
+        "sha256": "4c53b0e1ecdef424f55b6f6fef8a32c7cdc0165cea47c3f902d95171fa2a3c78",
+        "source": "working-tree-content"
+      },
+      {
+        "repositoryRelativePath": "kitex_gen/base/k-base.go",
+        "sha256": "23ec965cf0762f295561ab7e9d4879341b7a1ff510aeb896fb5b07594e892c91",
+        "source": "working-tree-content"
+      },
+      {
+        "repositoryRelativePath": "kitex_gen/base/k-consts.go",
+        "sha256": "fedf92cdd7e66fd5c4ff8710f4fe139beac63c348c4ce0e1089b29a773398226",
+        "source": "working-tree-content"
+      },
+      {
+        "repositoryRelativePath": "kitex_gen/jsondoc/json.go",
+        "sha256": "f06ad36b8000c4d412ebfffc6e702190cdbdc59cecc5b7c9064094a30c544c84",
+        "source": "working-tree-content"
+      },
+      {
+        "repositoryRelativePath": "kitex_gen/jsondoc/jsondoc.go",
+        "sha256": "69b7385482856edbdcfc38ee39b5cdebf9c150e6f9e0fb7043c43bf1187c0c32",
+        "source": "working-tree-content"
+      },
+      {
+        "repositoryRelativePath": "kitex_gen/jsondoc/k-consts.go",
+        "sha256": "63acde447a88ad05754dfe855b5c834f44115e8aaffe7e4491fec8f0351bccd6",
+        "source": "working-tree-content"
+      },
+      {
+        "repositoryRelativePath": "kitex_gen/jsondoc/k-jsondoc.go",
+        "sha256": "98938e9f3e9c0c9dbd12a64ce61527691324d9b104892880d5336ec59b1da966",
+        "source": "working-tree-content"
+      },
+      {
+        "repositoryRelativePath": "kitex_gen/protocol/agentgateway.go",
+        "sha256": "2db4080e92a69c79ef0eff3f6beb44858bc04a5dcfcfc0f2061b0bcd5e5f1724",
+        "source": "working-tree-content"
+      },
+      {
+        "repositoryRelativePath": "kitex_gen/protocol/engine.go",
+        "sha256": "813c39fa489e31f6c0c6ada6ff66d84a4b469ec2c894c2758b6d501017e5dba6",
+        "source": "working-tree-content"
+      },
+      {
+        "repositoryRelativePath": "kitex_gen/protocol/evolve_asset.go",
+        "sha256": "2422fae1792553b93efd8af6312b47bea1d43c3acfd46c55fa9ee1abeb9f656b",
+        "source": "working-tree-content"
+      },
+      {
+        "repositoryRelativePath": "kitex_gen/protocol/evolve_config.go",
+        "sha256": "6172522637a59de307acce413ae64feee5ef0e910395b5b4bf691c5afb572573",
+        "source": "working-tree-content"
+      },
+      {
+        "repositoryRelativePath": "kitex_gen/protocol/evolve_json.go",
+        "sha256": "85c83c918cd81c5b650029b46fc5487f0d6eeaa8189dea6e46b723f49965cac6",
+        "source": "working-tree-content"
+      },
+      {
+        "repositoryRelativePath": "kitex_gen/protocol/evolve_metrics.go",
+        "sha256": "01568d0fed8676343ebfc12570ad478b6baf0c0710f7b37670a7f3d164bdf8f8",
+        "source": "working-tree-content"
+      },
+      {
+        "repositoryRelativePath": "kitex_gen/protocol/evolve_progress.go",
+        "sha256": "c8f14c6ae5b02ad212bc8f8238431249dd33e1374563258e9a50b620f13ceccd",
+        "source": "working-tree-content"
+      },
+      {
+        "repositoryRelativePath": "kitex_gen/protocol/evolve_query.go",
+        "sha256": "5087ed7630c76d0d9b3fcde95c9f6147cfccdafdb0cf0d26cc9ab6491ad9f537",
+        "source": "working-tree-content"
+      },
+      {
+        "repositoryRelativePath": "kitex_gen/protocol/evolve_result.go",
+        "sha256": "b34e249f96166a983864d65420421cffc4a21ddb40de152ee1a6fff930c87797",
+        "source": "working-tree-content"
+      },
+      {
+        "repositoryRelativePath": "kitex_gen/protocol/evolve_run.go",
+        "sha256": "e73228ded1c7648cae3efd33cb5fdd66af417b65147b7cd26b2e36f4b5f795df",
+        "source": "working-tree-content"
+      },
+      {
+        "repositoryRelativePath": "kitex_gen/protocol/evolve_task.go",
+        "sha256": "9e22d962bfdb4e4d590a5c46b9981c1358ffc1a7f0076b07eba449f1497a4bf8",
+        "source": "working-tree-content"
+      },
+      {
+        "repositoryRelativePath": "kitex_gen/protocol/gateway_views.go",
+        "sha256": "93732349c320837532fe4ada09e2b00271914441fe4d41bc31f960e4b7b1b4ac",
+        "source": "working-tree-content"
+      },
+      {
+        "repositoryRelativePath": "kitex_gen/protocol/health.go",
+        "sha256": "2cf875cee10afdf1afccac70af2387cb7141f481ec78db1cb02f842f2d30c9ba",
+        "source": "working-tree-content"
+      },
+      {
+        "repositoryRelativePath": "kitex_gen/protocol/k-agentgateway.go",
+        "sha256": "4cb7d8f60dde8be2d2a127a6c2f77a923d5fa011df9cf47427f0879a86aa8c84",
+        "source": "working-tree-content"
+      },
+      {
+        "repositoryRelativePath": "kitex_gen/protocol/k-consts.go",
+        "sha256": "87101b2c683ea14f368149998f59d080815a15e31e1d9148726f4d1d57c42ace",
+        "source": "working-tree-content"
+      },
+      {
+        "repositoryRelativePath": "kitex_gen/protocol/k-engine.go",
+        "sha256": "ec61f91cb94e7f6b669a0c6265047fcc4344d70a0bf4cf98140eb2287d2dac9c",
+        "source": "working-tree-content"
+      },
+      {
+        "repositoryRelativePath": "kitex_gen/protocol/k-evolve_asset.go",
+        "sha256": "f495511a545c0bff31dcda7d1e54ad05c4ba65b75c3ef21ae962b9e1bfacbc8a",
+        "source": "working-tree-content"
+      },
+      {
+        "repositoryRelativePath": "kitex_gen/protocol/k-evolve_config.go",
+        "sha256": "32b0399b843b16b7c5ac5aacc217fdf20e891ca44d7bd9def5b61c322d1db28e",
+        "source": "working-tree-content"
+      },
+      {
+        "repositoryRelativePath": "kitex_gen/protocol/k-evolve_metrics.go",
+        "sha256": "d2b13f37216207cfb3de29cff74599bb2f103213abd03ebe5584711ff96ef7d5",
+        "source": "working-tree-content"
+      },
+      {
+        "repositoryRelativePath": "kitex_gen/protocol/k-evolve_progress.go",
+        "sha256": "0241cfe5db11cd3cfc6ac06375a5da916dcb88622e9f35b36b5b3d8e65ea402c",
+        "source": "working-tree-content"
+      },
+      {
+        "repositoryRelativePath": "kitex_gen/protocol/k-evolve_query.go",
+        "sha256": "c39fe618b89034bd6ef1693c3e07a92022caa9fa663439de7b95e9a45f7d9298",
+        "source": "working-tree-content"
+      },
+      {
+        "repositoryRelativePath": "kitex_gen/protocol/k-evolve_result.go",
+        "sha256": "24f49dcb252a79129e9cac35400166b88d52e734ef3ca9c2fb0e9bfc3e35e2e6",
+        "source": "working-tree-content"
+      },
+      {
+        "repositoryRelativePath": "kitex_gen/protocol/k-evolve_run.go",
+        "sha256": "72bd0428983908e6cefbf4105739a817e331903e2f5dc92dddf5221383ca4d5b",
+        "source": "working-tree-content"
+      },
+      {
+        "repositoryRelativePath": "kitex_gen/protocol/k-evolve_task.go",
+        "sha256": "9ed43ef237c29e37db96877c617f0f1eb7f36d75db6b10e513999e3c1e1c898b",
+        "source": "working-tree-content"
+      },
+      {
+        "repositoryRelativePath": "kitex_gen/protocol/k-gateway_views.go",
+        "sha256": "ca8b3b40c1d1ecfcd7b830fd0ce2fff700159b419dbe150833305d91cc4c8061",
+        "source": "working-tree-content"
+      },
+      {
+        "repositoryRelativePath": "kitex_gen/protocol/k-health.go",
+        "sha256": "24dadae04ee2f15cb222f626d49c93a399dfbafa4b0544b197ee28003dacf39b",
+        "source": "working-tree-content"
+      },
+      {
+        "repositoryRelativePath": "kitex_gen/protocol/k-local_agent_runner.go",
+        "sha256": "8735a630f07d432dedeb282181863bb9691f60acf2f19c642ab06902890da486",
+        "source": "working-tree-content"
+      },
+      {
+        "repositoryRelativePath": "kitex_gen/protocol/k-local_eval_agent.go",
+        "sha256": "ec515dd9eb0a66fc0f18f0f736050a0b7b69559c917402ecf1a0c48e51bb7815",
+        "source": "working-tree-content"
+      },
+      {
+        "repositoryRelativePath": "kitex_gen/protocol/local_agent_runner.go",
+        "sha256": "d6ef45f96cbf2c0b23bf2ecbf62180b3f77a7ab729ed8f45cb169a05626d2d4b",
+        "source": "working-tree-content"
+      },
+      {
+        "repositoryRelativePath": "kitex_gen/protocol/local_eval_agent.go",
+        "sha256": "6e6e353dec7e1dc5cfe0c8bc91c63ed672c0ba5177400ed4823a22f76652e855",
+        "source": "working-tree-content"
+      },
+      {
+        "repositoryRelativePath": "kitex_gen/service/k-consts.go",
+        "sha256": "7b117a369dc328b7bd8be4214fc7a3cfc95f22c4c3e391bfd632d99893929b06",
+        "source": "working-tree-content"
+      },
+      {
+        "repositoryRelativePath": "kitex_gen/service/k-service.go",
+        "sha256": "5196dc54782e247b8c522e0fa5fba98d86a63d1bbea4b369eea550a026327241",
+        "source": "working-tree-content"
+      },
+      {
+        "repositoryRelativePath": "kitex_gen/service/service.go",
+        "sha256": "540b9dea79cf73c0ab202eb5bfec18cd80f30778559dded29fbb24967ddac3c5",
+        "source": "working-tree-content"
+      },
+      {
+        "repositoryRelativePath": "scripts/export_openapi.py",
+        "sha256": "0af58ee64024bcb8d6d1a0c5e3cbc3ff3cbf20f89a7edba6d0aa5a797010ca6b",
+        "source": "working-tree-content"
+      },
+      {
+        "repositoryRelativePath": "sql/migrations/20261209_000005_assets_and_metrics.sql",
+        "sha256": "05d2b391425ec4cd2150ea101b482b316f98fc33499eee6b5afd2daf828469af",
+        "source": "working-tree-content"
+      },
+      {
+        "repositoryRelativePath": "sql/migrations/20261210_000006_local_agent_versions.sql",
+        "sha256": "8a88406bc5c74c3eb315ab49ed3b73051fd81f018be039582c83e6d05b499bdb",
+        "source": "working-tree-content"
+      },
+      {
+        "repositoryRelativePath": "sql/migrations/20261213_000008_cleanup_obligations.sql",
+        "sha256": "04b3362a1096032179ad77c8b78ac34341ec42a82778a8de76b67e8cd3aafd1a",
+        "source": "working-tree-content"
+      }
+    ],
+    "sdkArtifacts": [
+      {
+        "path": "scripts/export_rsi_contracts.go",
+        "sha256": "ce7c1de6888f012bd65ff4ad5a877a10ef35810920996d9d2590ae4091b3a7dd"
+      },
+      {
+        "path": "scripts/sync_rsi_contracts.py",
+        "sha256": "44b2a22cef2541fecacf063f9f6fca611fc66651faa567b25123f1d267465bf9"
+      },
+      {
+        "path": "tests/fixtures/asset-version-vectors.json",
+        "sha256": "822a6dc3787a7a6edd0693e93311eb04c4724e7204ddeb8fca80aa61011990c3"
+      },
+      {
+        "path": "contracts/rsi-wire-schema.json",
+        "sha256": "a1b72b027c39de996a09c54b4b0404a73cb8db0a99e310380d8ac94862091653"
+      },
+      {
+        "path": "tests/fixtures/rsi-wire.generated.json",
+        "sha256": "feddf9d0e5800501357843452c348414a73c834a74265f21dfe938a907fe6388"
+      },
+      {
+        "path": "contracts/openapi-actions.json",
+        "sha256": "471d60d1bb1a8e2beefcce4434d36242c1edaba2710f8e99b747d33d8a5ab5b4"
+      },
+      {
+        "path": "contracts/openapi.schema.json",
+        "sha256": "fcbd3ea83d2d623be650036d1d43e216af2aa63813de99a44e684607d16672f7"
+      },
+      {
+        "path": "contracts/openapi-field-mapping.json",
+        "sha256": "6d1da39267cfd3c2fe9ccf128bf9cf3ba83414a160fd89203305ad5005bc5f59"
+      },
+      {
+        "path": "src/agentkit_evolve/protocol.py",
+        "sha256": "0f138cfe14888271df7353b106b423761dc2c3a2245e4a27fab0e99270d879dd"
+      },
+      {
+        "path": "src/agentkit_evolve/gateway.py",
+        "sha256": "ed663a2e3058ca4773742ca60e70b60ab5b350da372f3324bc5ab931bc8cfd47"
+      },
+      {
+        "path": "src/agentkit_evolve/config.py",
+        "sha256": "5033a460675a52463aa5b319557fd17512c5eb9a72bc8e47840d7b7a05359a3d"
+      },
+      {
+        "path": "src/agentkit_evolve/runtime.py",
+        "sha256": "59097019842e4501e373ffab879177a90a70204419cc3c48969933577203f472"
+      },
+      {
+        "path": "src/agentkit_evolve/errors.py",
+        "sha256": "3c9f4d6a5364353fafdd5475744ec54f1aca1afffb415e5c476a528c02fba931"
+      },
+      {
+        "path": "src/agentkit_evolve/diagnostics.py",
+        "sha256": "22fb62eac7f3fe4730942cf83999c483673f2ad7356072019b188bac0a692d55"
+      },
+      {
+        "path": "src/agentkit_evolve/executor.py",
+        "sha256": "44bce2ac91d05204d6d4185278be656321e6486f3182cef99faf1fe3cf62f23a"
+      },
+      {
+        "path": "src/agentkit_evolve/adapters/host.py",
+        "sha256": "3672de2c502ecf5c291edbdbf88ebbf520a89c5e72f538c2a1923b58316fce21"
+      },
+      {
+        "path": "src/agentkit_evolve/host_identity.py",
+        "sha256": "6e15d7e48c9a910d56ee13dcf0dffea43e2aae5d871ad13fb2169d2dacdd5096"
+      },
+      {
+        "path": "src/agentkit_evolve/_version.py",
+        "sha256": "34ff8f0be4c4fa02902a396cd047690dff71f4da95ab5f19ee9ebc3e570c0ccc"
+      },
+      {
+        "path": "src/agentkit_evolve/snapshots.py",
+        "sha256": "ba4aad61db7d75ed465f95169ae94489e509fb82cc0d7f0cbf0a8c29923eb26c"
+      },
+      {
+        "path": "src/agentkit_evolve/workspace.py",
+        "sha256": "3dd5276acc8536cfbc352b9eac4b389c6b040ca7ce525fe4be8f895301836958"
+      },
+      {
+        "path": "src/agentkit_evolve/storage.py",
+        "sha256": "f9ef1a5094442284d8115db8e533f692059027f45b424ad82a99dc80219bb574"
+      },
+      {
+        "path": "src/agentkit_evolve/evidence.py",
+        "sha256": "f972c0385154c90fb8e97579768361af75a73d347a03ac319e3f6ec61f7277f8"
+      },
+      {
+        "path": "src/agentkit_evolve/models.py",
+        "sha256": "987d514c8fa0a22d0f599534f6f4758f06bc6d34040ef968adbad601ec6ba8a5"
+      },
+      {
+        "path": "src/agentkit_evolve/versions.py",
+        "sha256": "aff9b354837b2c34cebaa4511cf0d2ec8b561dfd32625bfb0e128f4b99087f74"
+      },
+      {
+        "path": "pyproject.toml",
+        "sha256": "da749e9ae8a7255756cd85f4b026c53b17ffbeabac44b82546438ac7e39b96ce"
+      },
+      {
+        "path": "uv.lock",
+        "sha256": "72918a745ccf246c6d1c6c516b0f5a6eee04c946f50a427ead0094a25a4425a1"
+      }
+    ],
+    "generationCommand": "python scripts/sync_rsi_contracts.py --refresh --rsi-root <rsi-checkout> --date <YYYY-MM-DD>",
+    "verificationCommand": "python scripts/sync_rsi_contracts.py --check --rsi-root <rsi-checkout>",
+    "generatedPythonDTOs": false
+  },
+  "atif": {
+    "schemaVersion": "ATIF-v1.7",
+    "sha256": "9df8450cb7509dc0bb6d94dac57c27589ea019f0d163843a7706309b8c2bd8a3",
+    "referenceRepository": "agentkit-eval-api",
+    "referencePath": "internal/infrastructure/benchmarkruntime/contracts/trajectory/v1/atif.schema.json",
+    "bundledPath": "atif.schema.json"
+  },
+  "veadkTestedDependencies": {
+    "veadk-python": "1.1.35",
+    "google-adk": "2.14.1",
+    "opentelemetry-sdk": "1.42.1"
+  },
+  "officialReferences": [
+    "https://github.com/volcengine/volc-sdk-python",
+    "https://github.com/volcengine/ve-tos-python-sdk",
+    "https://github.com/volcengine/veadk-python",
+    "https://adk.dev/skills/",
+    "https://opentelemetry.io/docs/specs/semconv/gen-ai/"
+  ]
+}

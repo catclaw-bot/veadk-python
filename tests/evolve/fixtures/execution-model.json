@@ -1,0 +1,953 @@
+{
+  "generator": "export_rsi_contracts.go/2",
+  "getTask": {
+    "task": {
+      "agentTaskId": "task-PrepareRun",
+      "runId": "run",
+      "agentId": "a",
+      "binding": {
+        "agentId": "a",
+        "runId": "run",
+        "bindingId": "binding",
+        "bindingEpoch": 1
+      },
+      "taskType": "PrepareRun",
+      "purpose": "INITIALIZE",
+      "controlRevision": 1,
+      "state": "SUCCEEDED",
+      "executionTimeoutSeconds": 60,
+      "payload": {
+        "prepareRun": {
+          "targetRef": {
+            "agentId": "a",
+            "targetType": "SKILL",
+            "targetId": "skill",
+            "revisionId": "rev"
+          },
+          "workspaceSnapshot": {
+            "revisionId": "rev",
+            "manifest": {
+              "tosAccountId": "account",
+              "region": "cn-beijing",
+              "bucket": "agentkit-platform-test",
+              "key": "w/a/objects/manifest",
+              "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            }
+          },
+          "adapterConfig": {}
+        }
+      },
+      "attempt": {
+        "attemptId": "attempt-PrepareRun",
+        "sessionId": "session-1",
+        "state": "PENDING",
+        "claimedAt": "2026-12-06T00:00:00Z",
+        "leaseExpiresAt": "2026-12-06T00:01:00Z"
+      },
+      "confirmedReportId": "report-PrepareRun",
+      "result": {
+        "prepareRun": {
+          "activation": {
+            "targetRef": {
+              "agentId": "a",
+              "targetType": "SKILL",
+              "targetId": "skill",
+              "revisionId": "rev"
+            },
+            "activationId": "activation",
+            "contentDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "buildGeneration": 9007199254740993
+          },
+          "executionMetadata": {
+            "schemaVersion": 1,
+            "sdkVersion": "0.1.0",
+            "pythonVersion": "3.12.11",
+            "platform": "fixture",
+            "adapter": {
+              "name": "fixture",
+              "version": "1"
+            },
+            "framework": {
+              "name": "CUSTOM",
+              "version": "1"
+            },
+            "dependencies": [],
+            "isolation": {
+              "caseSession": "fresh",
+              "mutableMemory": "local",
+              "externalState": "none"
+            },
+            "limitations": [
+              "no code digest"
+            ]
+          }
+        }
+      },
+      "createdAt": "2026-12-06T00:00:00Z",
+      "updatedAt": "2026-12-06T00:00:00Z"
+    }
+  },
+  "guide": {
+    "guide": {
+      "sdkConfig": {
+        "WorkspaceId": "w",
+        "agentId": "a",
+        "endpoint": "https://agentkit.cn-beijing.volcengineapi.com",
+        "region": "cn-beijing",
+        "gatewayService": "agentkit",
+        "apiVersion": "2026-10-30",
+        "protocolVersion": 1,
+        "framework": "CUSTOM",
+        "workspacePath": "./agent-workspace",
+        "uploadLocation": {
+          "tosAccountId": "account",
+          "region": "cn-beijing",
+          "bucket": "agentkit-platform-test",
+          "keyPrefix": "w/a"
+        },
+        "heartbeatIntervalSeconds": 0,
+        "sessionTimeoutSeconds": 0,
+        "workspaceSyncDebounceSeconds": 0,
+        "workspaceRescanIntervalSeconds": 0
+      },
+      "workspaceLayout": "",
+      "agentId": "",
+      "installCommands": "",
+      "codeExamples": "",
+      "manifestYaml": "schemaVersion: 1\nassets: []\n",
+      "environmentVariables": "",
+      "startCommand": "",
+      "endpoint": "",
+      "region": "",
+      "gatewayService": "",
+      "apiVersion": "",
+      "protocolVersion": 0
+    }
+  },
+  "receipts": {
+    "CloseRunnerSession": {
+      "sessionId": "session-1"
+    },
+    "HeartbeatEvalTargetAgent": {
+      "sessionId": "session-1"
+    },
+    "RegisterLocalAgentRunner": {
+      "sessionId": "session-1"
+    },
+    "ReportEvalTargetAgentTask": {
+      "reportId": "report-1"
+    },
+    "SyncEvalTargetAgentWorkspace": {
+      "agentId": "a"
+    }
+  },
+  "snapshot": {
+    "items": [
+      {
+        "agentTaskId": "task-PrepareRun",
+        "runId": "run",
+        "agentId": "a",
+        "binding": {
+          "agentId": "a",
+          "runId": "run",
+          "bindingId": "binding",
+          "bindingEpoch": 1
+        },
+        "taskType": "PrepareRun",
+        "purpose": "INITIALIZE",
+        "controlRevision": 1,
+        "state": "SUCCEEDED",
+        "executionTimeoutSeconds": 60,
+        "payload": {
+          "prepareRun": {
+            "targetRef": {
+              "agentId": "a",
+              "targetType": "SKILL",
+              "targetId": "skill",
+              "revisionId": "rev"
+            },
+            "workspaceSnapshot": {
+              "revisionId": "rev",
+              "manifest": {
+                "tosAccountId": "account",
+                "region": "cn-beijing",
+                "bucket": "agentkit-platform-test",
+                "key": "w/a/objects/manifest",
+                "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              }
+            },
+            "adapterConfig": {}
+          }
+        },
+        "attempt": {
+          "attemptId": "attempt-PrepareRun",
+          "sessionId": "session-1",
+          "state": "PENDING",
+          "claimedAt": "2026-12-06T00:00:00Z",
+          "leaseExpiresAt": "2026-12-06T00:01:00Z"
+        },
+        "confirmedReportId": "report-PrepareRun",
+        "result": {
+          "prepareRun": {
+            "activation": {
+              "targetRef": {
+                "agentId": "a",
+                "targetType": "SKILL",
+                "targetId": "skill",
+                "revisionId": "rev"
+              },
+              "activationId": "activation",
+              "contentDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "buildGeneration": 9007199254740993
+            },
+            "executionMetadata": {
+              "schemaVersion": 1,
+              "sdkVersion": "0.1.0",
+              "pythonVersion": "3.12.11",
+              "platform": "fixture",
+              "adapter": {
+                "name": "fixture",
+                "version": "1"
+              },
+              "framework": {
+                "name": "CUSTOM",
+                "version": "1"
+              },
+              "dependencies": [],
+              "isolation": {
+                "caseSession": "fresh",
+                "mutableMemory": "local",
+                "externalState": "none"
+              },
+              "limitations": [
+                "no code digest"
+              ]
+            }
+          }
+        },
+        "createdAt": "2026-12-06T00:00:00Z",
+        "updatedAt": "2026-12-06T00:00:00Z"
+      },
+      {
+        "agentTaskId": "task-Rollout",
+        "runId": "run",
+        "agentId": "a",
+        "binding": {
+          "agentId": "a",
+          "runId": "run",
+          "bindingId": "binding",
+          "bindingEpoch": 1
+        },
+        "taskType": "Rollout",
+        "purpose": "INITIALIZE",
+        "controlRevision": 1,
+        "state": "SUCCEEDED",
+        "executionTimeoutSeconds": 60,
+        "payload": {
+          "rollout": {
+            "expectedTargetRef": {
+              "agentId": "a",
+              "targetType": "SKILL",
+              "targetId": "skill",
+              "revisionId": "rev"
+            },
+            "case": {
+              "caseRef": {
+                "caseId": "case",
+                "dataset": {
+                  "datasetId": "dataset",
+                  "versionId": "version"
+                },
+                "sourceItemId": "item"
+              },
+              "data": {
+                "empty": [],
+                "flag": false,
+                "n": 9007199254740993,
+                "null": null,
+                "obj": {},
+                "question": "你好\n\"quoted\"",
+                "zero": 0
+              }
+            }
+          }
+        },
+        "attempt": {
+          "attemptId": "attempt-Rollout",
+          "sessionId": "session-1",
+          "state": "PENDING",
+          "claimedAt": "2026-12-06T00:00:00Z",
+          "leaseExpiresAt": "2026-12-06T00:01:00Z"
+        },
+        "confirmedReportId": "report-Rollout",
+        "result": {
+          "rollout": {
+            "caseId": "case",
+            "output": "",
+            "activation": {
+              "targetRef": {
+                "agentId": "a",
+                "targetType": "SKILL",
+                "targetId": "skill",
+                "revisionId": "rev"
+              },
+              "activationId": "activation",
+              "contentDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "buildGeneration": 9007199254740993
+            },
+            "artifactRefs": []
+          }
+        },
+        "createdAt": "2026-12-06T00:00:00Z",
+        "updatedAt": "2026-12-06T00:00:00Z"
+      },
+      {
+        "agentTaskId": "task-UpdateSkill",
+        "runId": "run",
+        "agentId": "a",
+        "binding": {
+          "agentId": "a",
+          "runId": "run",
+          "bindingId": "binding",
+          "bindingEpoch": 1
+        },
+        "taskType": "UpdateSkill",
+        "purpose": "INITIALIZE",
+        "controlRevision": 1,
+        "state": "SUCCEEDED",
+        "executionTimeoutSeconds": 60,
+        "payload": {
+          "updateSkill": {
+            "targetRef": {
+              "agentId": "a",
+              "targetType": "SKILL",
+              "targetId": "skill",
+              "revisionId": "rev"
+            },
+            "workspaceSnapshot": {
+              "revisionId": "rev",
+              "manifest": {
+                "tosAccountId": "account",
+                "region": "cn-beijing",
+                "bucket": "agentkit-platform-test",
+                "key": "w/a/objects/manifest",
+                "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              }
+            },
+            "expectedActivationId": "old"
+          }
+        },
+        "attempt": {
+          "attemptId": "attempt-UpdateSkill",
+          "sessionId": "session-1",
+          "state": "PENDING",
+          "claimedAt": "2026-12-06T00:00:00Z",
+          "leaseExpiresAt": "2026-12-06T00:01:00Z"
+        },
+        "confirmedReportId": "report-UpdateSkill",
+        "result": {
+          "updateSkill": {
+            "activation": {
+              "targetRef": {
+                "agentId": "a",
+                "targetType": "SKILL",
+                "targetId": "skill",
+                "revisionId": "rev"
+              },
+              "activationId": "activation",
+              "contentDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "buildGeneration": 9007199254740993
+            }
+          }
+        },
+        "createdAt": "2026-12-06T00:00:00Z",
+        "updatedAt": "2026-12-06T00:00:00Z"
+      },
+      {
+        "agentTaskId": "task-CancelRollout",
+        "runId": "run",
+        "agentId": "a",
+        "binding": {
+          "agentId": "a",
+          "runId": "run",
+          "bindingId": "binding",
+          "bindingEpoch": 1
+        },
+        "taskType": "CancelRollout",
+        "purpose": "INITIALIZE",
+        "controlRevision": 1,
+        "state": "SUCCEEDED",
+        "executionTimeoutSeconds": 60,
+        "payload": {
+          "cancelRollout": {
+            "targetAgentTaskId": "rollout",
+            "targetAttemptId": "rollout-attempt",
+            "reason": ""
+          }
+        },
+        "attempt": {
+          "attemptId": "attempt-CancelRollout",
+          "sessionId": "session-1",
+          "state": "PENDING",
+          "claimedAt": "2026-12-06T00:00:00Z",
+          "leaseExpiresAt": "2026-12-06T00:01:00Z"
+        },
+        "confirmedReportId": "report-CancelRollout",
+        "result": {
+          "cancelRollout": {
+            "targetExecution": {
+              "agentTaskId": "rollout",
+              "attemptId": "rollout-attempt",
+              "state": "STOPPED",
+              "reportId": "target-report"
+            }
+          }
+        },
+        "createdAt": "2026-12-06T00:00:00Z",
+        "updatedAt": "2026-12-06T00:00:00Z"
+      },
+      {
+        "agentTaskId": "task-StopRun",
+        "runId": "run",
+        "agentId": "a",
+        "binding": {
+          "agentId": "a",
+          "runId": "run",
+          "bindingId": "binding",
+          "bindingEpoch": 1
+        },
+        "taskType": "StopRun",
+        "purpose": "INITIALIZE",
+        "controlRevision": 1,
+        "state": "SUCCEEDED",
+        "executionTimeoutSeconds": 60,
+        "payload": {
+          "stopRun": {}
+        },
+        "attempt": {
+          "attemptId": "attempt-StopRun",
+          "sessionId": "session-1",
+          "state": "PENDING",
+          "claimedAt": "2026-12-06T00:00:00Z",
+          "leaseExpiresAt": "2026-12-06T00:01:00Z"
+        },
+        "confirmedReportId": "report-StopRun",
+        "result": {
+          "stopRun": {
+            "newExecutionBlocked": true,
+            "settledExecutions": []
+          }
+        },
+        "createdAt": "2026-12-06T00:00:00Z",
+        "updatedAt": "2026-12-06T00:00:00Z"
+      },
+      {
+        "agentTaskId": "task-FinalizeRun",
+        "runId": "run",
+        "agentId": "a",
+        "binding": {
+          "agentId": "a",
+          "runId": "run",
+          "bindingId": "binding",
+          "bindingEpoch": 1
+        },
+        "taskType": "FinalizeRun",
+        "purpose": "INITIALIZE",
+        "controlRevision": 1,
+        "state": "SUCCEEDED",
+        "executionTimeoutSeconds": 60,
+        "payload": {
+          "finalizeRun": {}
+        },
+        "attempt": {
+          "attemptId": "attempt-FinalizeRun",
+          "sessionId": "session-1",
+          "state": "PENDING",
+          "claimedAt": "2026-12-06T00:00:00Z",
+          "leaseExpiresAt": "2026-12-06T00:01:00Z"
+        },
+        "confirmedReportId": "report-FinalizeRun",
+        "result": {
+          "finalizeRun": {
+            "localRunState": "FINALIZED"
+          }
+        },
+        "createdAt": "2026-12-06T00:00:00Z",
+        "updatedAt": "2026-12-06T00:00:00Z"
+      }
+    ],
+    "total": 6,
+    "counts": {
+      "pending": 0,
+      "running": 0,
+      "succeeded": 0,
+      "failed": 0,
+      "stopped": 0
+    },
+    "pageNumber": 1,
+    "pageSize": 20
+  },
+  "tasks": {
+    "CancelRollout": {
+      "claim": {
+        "tasks": [
+          {
+            "task": {
+              "agentTaskId": "task-CancelRollout",
+              "runId": "run",
+              "agentId": "a",
+              "binding": {
+                "agentId": "a",
+                "runId": "run",
+                "bindingId": "binding",
+                "bindingEpoch": 1
+              },
+              "taskType": "CancelRollout",
+              "purpose": "INITIALIZE",
+              "controlRevision": 1,
+              "state": "PENDING",
+              "executionTimeoutSeconds": 60,
+              "payload": {
+                "cancelRollout": {
+                  "targetAgentTaskId": "rollout",
+                  "targetAttemptId": "rollout-attempt",
+                  "reason": ""
+                }
+              },
+              "attempt": {
+                "attemptId": "attempt-CancelRollout",
+                "sessionId": "session-1",
+                "state": "PENDING",
+                "claimedAt": "2026-12-06T00:00:00Z",
+                "leaseExpiresAt": "2026-12-06T00:01:00Z"
+              },
+              "createdAt": "2026-12-06T00:00:00Z",
+              "updatedAt": "2026-12-06T00:00:00Z"
+            },
+            "renewAfterSeconds": 10
+          }
+        ]
+      },
+      "report": {
+        "WorkspaceId": "w",
+        "agentId": "a",
+        "sessionId": "session-1",
+        "originSessionId": "session-1",
+        "runId": "run",
+        "agentTaskId": "task-CancelRollout",
+        "attemptId": "attempt-CancelRollout",
+        "reportId": "report-CancelRollout",
+        "state": "SUCCEEDED",
+        "startedAt": "2026-12-06T00:00:00Z",
+        "endedAt": "2026-12-06T00:00:01Z",
+        "result": {
+          "cancelRollout": {
+            "targetExecution": {
+              "agentTaskId": "rollout",
+              "attemptId": "rollout-attempt",
+              "state": "STOPPED",
+              "reportId": "target-report"
+            }
+          }
+        }
+      }
+    },
+    "FinalizeRun": {
+      "claim": {
+        "tasks": [
+          {
+            "task": {
+              "agentTaskId": "task-FinalizeRun",
+              "runId": "run",
+              "agentId": "a",
+              "binding": {
+                "agentId": "a",
+                "runId": "run",
+                "bindingId": "binding",
+                "bindingEpoch": 1
+              },
+              "taskType": "FinalizeRun",
+              "purpose": "INITIALIZE",
+              "controlRevision": 1,
+              "state": "PENDING",
+              "executionTimeoutSeconds": 60,
+              "payload": {
+                "finalizeRun": {}
+              },
+              "attempt": {
+                "attemptId": "attempt-FinalizeRun",
+                "sessionId": "session-1",
+                "state": "PENDING",
+                "claimedAt": "2026-12-06T00:00:00Z",
+                "leaseExpiresAt": "2026-12-06T00:01:00Z"
+              },
+              "createdAt": "2026-12-06T00:00:00Z",
+              "updatedAt": "2026-12-06T00:00:00Z"
+            },
+            "renewAfterSeconds": 10
+          }
+        ]
+      },
+      "report": {
+        "WorkspaceId": "w",
+        "agentId": "a",
+        "sessionId": "session-1",
+        "originSessionId": "session-1",
+        "runId": "run",
+        "agentTaskId": "task-FinalizeRun",
+        "attemptId": "attempt-FinalizeRun",
+        "reportId": "report-FinalizeRun",
+        "state": "SUCCEEDED",
+        "startedAt": "2026-12-06T00:00:00Z",
+        "endedAt": "2026-12-06T00:00:01Z",
+        "result": {
+          "finalizeRun": {
+            "localRunState": "FINALIZED"
+          }
+        }
+      }
+    },
+    "PrepareRun": {
+      "claim": {
+        "tasks": [
+          {
+            "task": {
+              "agentTaskId": "task-PrepareRun",
+              "runId": "run",
+              "agentId": "a",
+              "binding": {
+                "agentId": "a",
+                "runId": "run",
+                "bindingId": "binding",
+                "bindingEpoch": 1
+              },
+              "taskType": "PrepareRun",
+              "purpose": "INITIALIZE",
+              "controlRevision": 1,
+              "state": "PENDING",
+              "executionTimeoutSeconds": 60,
+              "payload": {
+                "prepareRun": {
+                  "targetRef": {
+                    "agentId": "a",
+                    "targetType": "SKILL",
+                    "targetId": "skill",
+                    "revisionId": "rev"
+                  },
+                  "workspaceSnapshot": {
+                    "revisionId": "rev",
+                    "manifest": {
+                      "tosAccountId": "account",
+                      "region": "cn-beijing",
+                      "bucket": "agentkit-platform-test",
+                      "key": "w/a/objects/manifest",
+                      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                    }
+                  },
+                  "adapterConfig": {},
+                  "targetInputField": "question"
+                }
+              },
+              "attempt": {
+                "attemptId": "attempt-PrepareRun",
+                "sessionId": "session-1",
+                "state": "PENDING",
+                "claimedAt": "2026-12-06T00:00:00Z",
+                "leaseExpiresAt": "2026-12-06T00:01:00Z"
+              },
+              "createdAt": "2026-12-06T00:00:00Z",
+              "updatedAt": "2026-12-06T00:00:00Z"
+            },
+            "renewAfterSeconds": 10
+          }
+        ]
+      },
+      "report": {
+        "WorkspaceId": "w",
+        "agentId": "a",
+        "sessionId": "session-1",
+        "originSessionId": "session-1",
+        "runId": "run",
+        "agentTaskId": "task-PrepareRun",
+        "attemptId": "attempt-PrepareRun",
+        "reportId": "report-PrepareRun",
+        "state": "SUCCEEDED",
+        "startedAt": "2026-12-06T00:00:00Z",
+        "endedAt": "2026-12-06T00:00:01Z",
+        "result": {
+          "prepareRun": {
+            "activation": {
+              "targetRef": {
+                "agentId": "a",
+                "targetType": "SKILL",
+                "targetId": "skill",
+                "revisionId": "rev"
+              },
+              "activationId": "activation",
+              "contentDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "buildGeneration": 9007199254740993
+            },
+            "executionMetadata": {
+              "schemaVersion": 1,
+              "sdkVersion": "0.1.0",
+              "pythonVersion": "3.12.11",
+              "platform": "fixture",
+              "adapter": {
+                "name": "fixture",
+                "version": "1"
+              },
+              "framework": {
+                "name": "CUSTOM",
+                "version": "1"
+              },
+              "dependencies": [],
+              "isolation": {
+                "caseSession": "fresh",
+                "mutableMemory": "local",
+                "externalState": "none"
+              },
+              "limitations": [
+                "no code digest"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "Rollout": {
+      "claim": {
+        "tasks": [
+          {
+            "task": {
+              "agentTaskId": "task-Rollout",
+              "runId": "run",
+              "agentId": "a",
+              "binding": {
+                "agentId": "a",
+                "runId": "run",
+                "bindingId": "binding",
+                "bindingEpoch": 1
+              },
+              "taskType": "Rollout",
+              "purpose": "INITIALIZE",
+              "controlRevision": 1,
+              "state": "PENDING",
+              "executionTimeoutSeconds": 60,
+              "payload": {
+                "rollout": {
+                  "expectedTargetRef": {
+                    "agentId": "a",
+                    "targetType": "SKILL",
+                    "targetId": "skill",
+                    "revisionId": "rev"
+                  },
+                  "case": {
+                    "caseRef": {
+                      "caseId": "case",
+                      "dataset": {
+                        "datasetId": "dataset",
+                        "versionId": "version"
+                      },
+                      "sourceItemId": "item"
+                    },
+                    "data": {
+                      "empty": [],
+                      "flag": false,
+                      "n": 9007199254740993,
+                      "null": null,
+                      "obj": {},
+                      "question": "你好\n\"quoted\"",
+                      "zero": 0
+                    }
+                  },
+                  "targetInputField": "question"
+                }
+              },
+              "attempt": {
+                "attemptId": "attempt-Rollout",
+                "sessionId": "session-1",
+                "state": "PENDING",
+                "claimedAt": "2026-12-06T00:00:00Z",
+                "leaseExpiresAt": "2026-12-06T00:01:00Z"
+              },
+              "createdAt": "2026-12-06T00:00:00Z",
+              "updatedAt": "2026-12-06T00:00:00Z"
+            },
+            "renewAfterSeconds": 10
+          }
+        ]
+      },
+      "report": {
+        "WorkspaceId": "w",
+        "agentId": "a",
+        "sessionId": "session-1",
+        "originSessionId": "session-1",
+        "runId": "run",
+        "agentTaskId": "task-Rollout",
+        "attemptId": "attempt-Rollout",
+        "reportId": "report-Rollout",
+        "state": "SUCCEEDED",
+        "startedAt": "2026-12-06T00:00:00Z",
+        "endedAt": "2026-12-06T00:00:01Z",
+        "result": {
+          "rollout": {
+            "caseId": "case",
+            "output": "",
+            "activation": {
+              "targetRef": {
+                "agentId": "a",
+                "targetType": "SKILL",
+                "targetId": "skill",
+                "revisionId": "rev"
+              },
+              "activationId": "activation",
+              "contentDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "buildGeneration": 9007199254740993
+            },
+            "artifactRefs": []
+          }
+        }
+      }
+    },
+    "StopRun": {
+      "claim": {
+        "tasks": [
+          {
+            "task": {
+              "agentTaskId": "task-StopRun",
+              "runId": "run",
+              "agentId": "a",
+              "binding": {
+                "agentId": "a",
+                "runId": "run",
+                "bindingId": "binding",
+                "bindingEpoch": 1
+              },
+              "taskType": "StopRun",
+              "purpose": "INITIALIZE",
+              "controlRevision": 1,
+              "state": "PENDING",
+              "executionTimeoutSeconds": 60,
+              "payload": {
+                "stopRun": {}
+              },
+              "attempt": {
+                "attemptId": "attempt-StopRun",
+                "sessionId": "session-1",
+                "state": "PENDING",
+                "claimedAt": "2026-12-06T00:00:00Z",
+                "leaseExpiresAt": "2026-12-06T00:01:00Z"
+              },
+              "createdAt": "2026-12-06T00:00:00Z",
+              "updatedAt": "2026-12-06T00:00:00Z"
+            },
+            "renewAfterSeconds": 10
+          }
+        ]
+      },
+      "report": {
+        "WorkspaceId": "w",
+        "agentId": "a",
+        "sessionId": "session-1",
+        "originSessionId": "session-1",
+        "runId": "run",
+        "agentTaskId": "task-StopRun",
+        "attemptId": "attempt-StopRun",
+        "reportId": "report-StopRun",
+        "state": "SUCCEEDED",
+        "startedAt": "2026-12-06T00:00:00Z",
+        "endedAt": "2026-12-06T00:00:01Z",
+        "result": {
+          "stopRun": {
+            "newExecutionBlocked": true,
+            "settledExecutions": []
+          }
+        }
+      }
+    },
+    "UpdateSkill": {
+      "claim": {
+        "tasks": [
+          {
+            "task": {
+              "agentTaskId": "task-UpdateSkill",
+              "runId": "run",
+              "agentId": "a",
+              "binding": {
+                "agentId": "a",
+                "runId": "run",
+                "bindingId": "binding",
+                "bindingEpoch": 1
+              },
+              "taskType": "UpdateSkill",
+              "purpose": "INITIALIZE",
+              "controlRevision": 1,
+              "state": "PENDING",
+              "executionTimeoutSeconds": 60,
+              "payload": {
+                "updateSkill": {
+                  "targetRef": {
+                    "agentId": "a",
+                    "targetType": "SKILL",
+                    "targetId": "skill",
+                    "revisionId": "rev"
+                  },
+                  "workspaceSnapshot": {
+                    "revisionId": "rev",
+                    "manifest": {
+                      "tosAccountId": "account",
+                      "region": "cn-beijing",
+                      "bucket": "agentkit-platform-test",
+                      "key": "w/a/objects/manifest",
+                      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                    }
+                  },
+                  "expectedActivationId": "old"
+                }
+              },
+              "attempt": {
+                "attemptId": "attempt-UpdateSkill",
+                "sessionId": "session-1",
+                "state": "PENDING",
+                "claimedAt": "2026-12-06T00:00:00Z",
+                "leaseExpiresAt": "2026-12-06T00:01:00Z"
+              },
+              "createdAt": "2026-12-06T00:00:00Z",
+              "updatedAt": "2026-12-06T00:00:00Z"
+            },
+            "renewAfterSeconds": 10
+          }
+        ]
+      },
+      "report": {
+        "WorkspaceId": "w",
+        "agentId": "a",
+        "sessionId": "session-1",
+        "originSessionId": "session-1",
+        "runId": "run",
+        "agentTaskId": "task-UpdateSkill",
+        "attemptId": "attempt-UpdateSkill",
+        "reportId": "report-UpdateSkill",
+        "state": "SUCCEEDED",
+        "startedAt": "2026-12-06T00:00:00Z",
+        "endedAt": "2026-12-06T00:00:01Z",
+        "result": {
+          "updateSkill": {
+            "activation": {
+              "targetRef": {
+                "agentId": "a",
+                "targetType": "SKILL",
+                "targetId": "skill",
+                "revisionId": "rev"
+              },
+              "activationId": "activation",
+              "contentDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "buildGeneration": 9007199254740993
+            }
+          }
+        }
+      }
+    }
+  },
+  "note": "Frozen execution-model expectations from SDK 0.1.0; independent of the current HTTP mapper. Purpose uses the documented INITIALIZE enum."
+}

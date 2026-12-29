@@ -6181,6 +6181,9 @@ eval = [
     { name = "google-adk", version = "2.14.1", source = { registry = "https://pypi.org/simple" }, extra = ["eval"], marker = "python_full_version >= '3.11'" },
     { name = "prometheus-client" },
 ]
+evolve = [
+    { name = "watchfiles", marker = "(python_full_version == '3.12.*' and sys_platform == 'darwin') or (python_full_version == '3.12.*' and sys_platform == 'linux')" },
+]
 extensions = [
     { name = "cozeloop" },
     { name = "lark-channel-sdk" },
@@ -6300,10 +6303,11 @@ requires-dist = [
     { name = "volcengine", specifier = ">=1.0.193" },
     { name = "volcengine", marker = "extra == 'database'", specifier = ">=1.0.193" },
     { name = "volcengine-python-sdk", specifier = ">=5.0.36" },
+    { name = "watchfiles", marker = "(python_full_version == '3.12.*' and sys_platform == 'darwin' and extra == 'evolve') or (python_full_version == '3.12.*' and sys_platform == 'linux' and extra == 'evolve')", specifier = ">=1.0,<2" },
     { name = "websockets", specifier = ">=15,<16" },
     { name = "wrapt", specifier = "==1.17.2" },
 ]
-provides-extras = ["github-cicd", "piagent", "codex", "dsh", "deepseek-harness", "extensions", "database", "speech", "a2ui", "pdf", "eval", "harness", "harness-sidecar", "cli", "sandbox", "dev"]
+provides-extras = ["evolve", "github-cicd", "piagent", "codex", "dsh", "deepseek-harness", "extensions", "database", "speech", "a2ui", "pdf", "eval", "harness", "harness-sidecar", "cli", "sandbox", "dev"]
 
 [package.metadata.requires-dev]
 dev = [

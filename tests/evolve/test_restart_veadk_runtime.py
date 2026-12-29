@@ -119,13 +119,17 @@ def create_agent(*, skill_dirs=None):
             prepare = gateway.task(
                 "PrepareRun",
                 {"targetRef": target, "workspaceSnapshot": frozen, "adapterConfig": {}},
+                # The first build imports the actual ADK in a fresh process.
+                timeout=45,
             )
             prepared = await executor.execute(prepare)
             assert prepared["state"] == "SUCCEEDED", prepared
             metadata = prepared["result"]["executionMetadata"]
             assert metadata["agentCodeDigest"] and metadata["adapter"]["codeDigest"]
             original = gateway.task(
-                "Rollout", {"expectedTargetRef": target, "case": case(input="hello")}
+                "Rollout",
+                {"expectedTargetRef": target, "case": case(input="hello")},
+                timeout=45,
             )
             fact = await executor.execute(original)
             assert fact["state"] == "SUCCEEDED", fact
@@ -158,6 +162,7 @@ def create_agent(*, skill_dirs=None):
                         "activationId"
                     ],
                 },
+                timeout=45,
             )
             gateway.allowed_recovery = [recovery["agentTaskId"]]
             rebuilt = await restarted.execute(recovery)
